@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><style>
+  .modal p, .modal-body, #modal-body, .modal-content p, .modal-text {
+    color: #000000 !important;
+    opacity: 1 !important;
+  }
+</style>
+</head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Proyecto educativo para valorar los cuentos, costumbres, tradiciones y saberes ancestrales de la comunidad de Achiotes.">
+  <title>Proyecto de vinculación | Interculturalidad</title>
+  <style>
+    :root{
+      --verde:#1f6b4a; --verde-oscuro:#164b36; --verde-claro:#e8f3ec;
+      --dorado:#e6b84c; --crema:#fffaf0; --texto:#26352d; --blanco:#fff;
+      --sombra:0 12px 35px rgba(20,55,38,.12); --radio:20px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--texto);background:#fbfcf8;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .topbar{background:var(--verde-oscuro);color:#fff;text-align:center;padding:8px 16px;font-size:.9rem}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 3px 18px #153c2812}
+    .nav{max-width:1180px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--verde-oscuro)}
+    .brand-mark{width:42px;height:42px;border-radius:14px;background:var(--verde);color:white;display:grid;place-items:center;font-size:1.4rem}
+    .navlinks{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:.93rem;font-weight:700}
+    .navlinks a:hover{color:var(--verde)}
+    .menu-btn{display:none;border:0;background:var(--verde);color:white;padding:9px 12px;border-radius:10px;font-size:1.1rem}
+    .hero{background:linear-gradient(115deg,rgba(15,59,40,.9),rgba(31,107,74,.72)),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85') center/cover;color:white;min-height:560px;display:flex;align-items:center}
+    .hero-inner{max-width:1180px;margin:auto;padding:80px 22px;width:100%}
+    .eyebrow{display:inline-block;background:#ffffff20;border:1px solid #ffffff70;padding:7px 13px;border-radius:30px;font-size:.85rem;letter-spacing:.04em}
+    h1{font-size:clamp(2.5rem,6vw,5rem);line-height:1.04;max-width:800px;margin:22px 0}
+    .hero p{font-size:1.15rem;max-width:650px;color:#f0f5f0}
+    .btn{display:inline-block;border:0;border-radius:999px;padding:12px 20px;background:var(--dorado);color:#2c321f;font-weight:800;cursor:pointer;transition:.2s}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+    .btn.outline{background:transparent;color:white;border:1px solid #ffffffaa;margin-left:8px}
+    section{padding:76px 22px}
+    .wrap{max-width:1120px;margin:auto}
+    .section-head{text-align:center;max-width:760px;margin:0 auto 38px}
+    .kicker{color:var(--verde);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem}
+    h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.15;color:var(--verde-oscuro);margin:10px 0}
+    .section-head p{color:#627067}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+    .photo-placeholder{min-height:350px;border-radius:var(--radio);background:linear-gradient(135deg,#d7e6d8,#9ebc9f);display:grid;place-items:center;text-align:center;padding:25px;color:#24543b;box-shadow:var(--sombra);overflow:hidden}
+    .photo-placeholder span{font-size:4rem}
+    .info-card{background:white;padding:28px;border-radius:var(--radio);box-shadow:var(--sombra)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+    .stat{background:var(--verde-claro);border-radius:14px;padding:14px;text-align:center}
+    .stat strong{display:block;color:var(--verde);font-size:1.25rem}
+    .cream{background:var(--crema)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:white;border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);transition:.22s}
+    .card:hover{transform:translateY(-5px)}
+    .card-art{height:170px;display:grid;place-items:center;font-size:3.5rem;background:linear-gradient(135deg,#e9d6a4,#f4edda)}
+    .card-body{padding:22px}
+    .tag{display:inline-block;background:var(--verde-claro);color:var(--verde);padding:4px 10px;border-radius:20px;font-size:.75rem;font-weight:800}
+    .card h3{color:var(--verde-oscuro);margin:10px 0 6px}
+    .text-btn{border:0;background:none;color:var(--verde);font-weight:800;padding:8px 0;cursor:pointer}
+    .story-list{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .story{display:flex;gap:16px;background:white;padding:20px;border-radius:16px;box-shadow:var(--sombra)}
+    .story-icon{font-size:2rem;background:var(--verde-claro);width:58px;height:58px;flex:0 0 58px;border-radius:15px;display:grid;place-items:center}
+    .story h3{margin:0 0 5px;color:var(--verde-oscuro)}
+    .story p{margin:0;color:#66736a;font-size:.94rem}
+    .media-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .media-box{border-radius:var(--radio);padding:28px;background:var(--verde-oscuro);color:white;min-height:210px}
+    .media-box h3{font-size:1.35rem;margin:5px 0}
+    .media-box p{color:#d9e8dd}
+    .media-box .btn{margin-top:8px}
+    .quiz{max-width:760px;margin:auto;background:white;border-radius:var(--radio);padding:30px;box-shadow:var(--sombra)}
+    .quiz-option{display:block;width:100%;text-align:left;padding:13px 15px;margin:9px 0;border:1px solid #dce6dc;border-radius:12px;background:#fff;cursor:pointer}
+    .quiz-option:hover{border-color:var(--verde);background:var(--verde-claro)}
+    .quiz-option:disabled{cursor:default;opacity:1}
+    #quiz-feedback{font-weight:700;min-height:28px;margin:12px 0}
+    .contact{background:var(--verde-oscuro);color:white}
+    .contact h2{color:white}
+    .contact p{color:#dce9df}
+    .contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+    footer{background:#103b2a;color:#dce9df;padding:25px 22px;text-align:center;font-size:.9rem}
+    .modal{display:none;position:fixed;inset:0;background:#081d13bb;z-index:50;align-items:center;justify-content:center;padding:20px}
+    .modal.show{display:flex}
+    .modal-content{max-width:620px;width:100%;background:white;border-radius:20px;padding:30px;position:relative;max-height:85vh;overflow:auto}
+    .close{position:absolute;right:16px;top:12px;border:0;background:var(--verde-claro);border-radius:50%;width:36px;height:36px;font-size:1.2rem;cursor:pointer}
+    @media(max-width:850px){
+      .menu-btn{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:white;padding:18px 24px;box-shadow:var(--sombra);flex-direction:column;align-items:flex-start}
+      .navlinks.open{display:flex}.about-grid,.contact-grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:600px){
+      section{padding:58px 17px}.hero{min-height:520px}.hero-inner{padding:65px 20px}.btn.outline{margin:10px 0 0}
+      .cards,.story-list,.media-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}
+      .story{align-items:flex-start}.nav{padding:10px 16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Proyecto de vinculación con la sociedad · Año lectivo 2026–2027</div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#inicio"><span class="brand-mark">🌿</span><span>HISTORIA DE LA PARROQUIA 12 DE DICIEMBRE</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+      <div class="navlinks" id="navlinks">
+        <a href="#inicio">Inicio</a><a href="#comunidad">Comunidad</a><a href="#tradiciones">Tradiciones</a>
+        <a href="#relatos">Relatos</a><a href="#recursos">Recursos</a><a href="#juego">Juega</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-inner">
+        <span class="eyebrow">CUENTOS · COSTUMBRES · TRADICIONES · SABERES</span>
+        <h1>La memoria de un pueblo vive en sus historias</h1>
+        <p>Un espacio para conocer, valorar y compartir la riqueza cultural de la parroquia 12 de Diciembre, cantón Pindal, provincia de Loja.</p>
+        <a class="btn" href="#relatos">Explorar relatos</a>
+        <a class="btn outline" href="#comunidad">Conocer la comunidad</a>
+      </div>
+    </section>
+
+    <section id="comunidad">
+      <div class="wrap about-grid">
+        <div class="photo-placeholder">
+          <div><span></span><h3>Fotografía de la parroquia 12 de Diciembre</h3><img src="img/parroquia 12 de D.png" alt= "Fotografía de la comunidad de Achiotes" 
+            style="width: 100%; height: 300px; object-fit: cover;"></div>
+        </div>
+        <div>
+          <span class="kicker">Nuestra identidad</span>
+          <h2>Una comunidad con historia y saberes</h2>
+          <p>La parroquia “12 de Diciembre”, con su cabecera parroquial Achiotes, pertenece al cantón Pindal,se creó el 13 de mayo de 1967, mediante ordenanza Municipal del 21 de abril del mismo año. ACHIOTES, nombre originario, donde por naturaleza existía estas plantas y se extraía el exquisito chuno. 12 DE DICIEMBRE, su nombre se debe, puesto que, en aquel entonces pertenecí al cantón Celica, cuya fecha de cantonización fue el 12 de diciembre de 1878. La parroquia, se caracteriza por ser una zona con una predominante productividad de maíz y ganadera.</p>
+          <p>Este sitio reúne recursos educativos para que niñas, niños y jóvenes se acerquen a la memoria de sus familias y de su comunidad, fortaleciendo el respeto por la diversidad cultural.</p>
+          <div class="stats">
+            <div class="stat"><strong>Achiotes</strong><span>Cabecera parroquial</span></div>
+            <div class="stat"><strong>12 de Diciembre</strong><span>Parroquia</span></div>
+            <div class="stat"><strong>Pindal</strong><span>Cantón</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cream" id="tradiciones">
+      <div class="wrap">
+        <div class="section-head"><span class="kicker">Patrimonio vivo</span><h2>Costumbres y tradiciones</h2><p>Las prácticas culturales expresan la historia, la fe, la creatividad y la forma de vida de una comunidad. Edita estas tarjetas con información recogida mediante entrevistas y testimonios.</p></div>
+        <div class="cards">
+          <article class="card"><div class="card-art"><img src="img/Virguen del carmen.jpeg" alt="180" width="180"></div><div class="card-body"><span class="tag">Celebraciones</span><h3>Fiestas y expresiones religiosas</h3><p>Entre las expresiones religiosas más representativas se encuentra la devoción a la Virgen del Carmen y a Nuestra Señora de Pindal, cuyas festividades reúnen a familias y habitantes de diferentes sectores.</p><button class="text-btn" data-title="Fiestas y expresiones religiosas" data-content="La parroquia 12 de Diciembre se caracteriza por conservar sus tradiciones y expresiones religiosas, que reflejan la fe y la devoción de sus habitantes. Entre sus principales celebraciones se encuentran las festividades del 16 de julio, en honor a la Virgen del Carmen. Durante esta fecha se realizan misas, procesiones, rezos y encuentros comunitarios, en los que participan familias de diferentes barrios.">Conocer más →</button></div></article>
+          <article class="card"><div class="card-art"><img src="img/Gastronomia.jpg" alt="180" width="180"></div><div class="card-body"><span class="tag">Gastronomía</span><h3>Sabores tradicionales</h3><p>La gastronomía de la parroquia 12 de Diciembre se caracteriza por utilizar ingredientes que se producen en la localidad. Dentro de los platos típicos destacan las humitas con café, los matales, el seco de gallina criolla, entre otras.</p><button class="text-btn" data-title="Sabores tradicionales" data-content="La parroquia 12 de Diciembre conserva una gastronomía tradicional heredada de generación en generación. Entre sus platos más representativos se encuentran el repe lojano, los tamales, las humitas, la gallina criolla, la fritada, entre otros. Estos platos se preparan especialmente en fiestas, reuniones familiares y celebraciones religiosas, donde la comida se convierte en un espacio para compartir, convivir y fortalecer la unión de la comunidad.">Conocer más →</button></div></article>
+          <article class="card"><div class="card-art"><img src="img/Trabajo comunitario.png" alt="280" width="280"></div><div class="card-body"><span class="tag">Vida comunitaria</span><h3>Trabajo y conocimientos</h3><p>El trabajo comunitario es uno de los valores más importantes de la parroquia 12 de Diciembre, donde vecinos y familias se unen para mejorar su comunidad, cuidar sus espacios y apoyarse en las necesidades de todos.</p><button class="text-btn" data-title="Trabajo comunitario" data-content="En la parroquia 12 de Diciembre el trabajo comunitario se ve reflejado cuando los habitantes se organizan para limpiar caminos, arreglar la iglesia, mejorar la escuela, cuidar las áreas verdes y apoyar en las fiestas y actividades de la parroquia. Estas jornadas fortalecen la solidaridad, el respeto y el sentido de pertenencia, porque cada vecino aporta su tiempo y esfuerzo para el bienestar de todos. Gracias a este trabajo en conjunto, la comunidad mantiene vivas sus tradiciones y sigue creciendo unida.">Conocer más →</button></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="relatos">
+      <div class="wrap">
+        <div class="section-head"><span class="kicker">Voces de nuestros mayores</span><h2>Cuentos, costumbres, tradiciones y saberes ancestrales</h2><p>Los relatos permiten transmitir enseñanzas, explicar acontecimientos y mantener viva la identidad cultural. Selecciona una historia para leer su descripción.</p></div>
+        <div class="story-list">
+          <article class="story"><div class="story-icon">📖</div><div><h3>Luchito y el viaje a 12 de Diciembre</h3><p>Había una vez un niño llamado Luchito, quien vivía en la parroquia 12 de Diciembre, un lugar rodeado de naturaleza, tradiciones y gente trabajadora. Todas las tardes, después de la escuela, Luchito solía caminar por el parque central, donde observaba a las personas conversar, a los niños jugar y a los adultos descansar después de la jornada laboral</p><button class="text-btn" data-title="Luchito y el viaje a 12 de Diciembre" data-content="Aquella tarde, el parque central de la parroquia 12 de Diciembre guardaba más secretos de los que Luchito imaginaba. Mientras el viento movía suavemente los árboles y el sol comenzaba a esconderse, el niño se sentó en una banca y observó todo a su alrededor. Las risas, las casas, las calles y las personas le parecían normales, pero de pronto una pregunta cambió su manera de verlas:
+¿Siempre fue así este lugar?
+Luchito empezó a preguntarse quiénes habrían caminado por esas mismas calles muchos años atrás, cómo nació la parroquia y qué esfuerzos hicieron sus primeros habitantes para convertir un pequeño caserío en el hogar que hoy conocía. Sentía que la historia estaba viva, esperando ser contada.
+Fue entonces cuando una abuelita de mirada sabia y sonrisa tranquila se acercó lentamente y le dijo:
+Si de verdad quieres conocer la historia de tu parroquia, tendrás que viajar al pasado.
+Intrigado y emocionado, Luchito aceptó sin saber que estaba a punto de descubrir una historia llena de sueños, lucha y esperanza.
+Al comenzar el viaje al pasado, Luchito sintió una mezcla de asombro y emoción. El paisaje que tenía frente a él era muy distinto al que conocía. Las calles no estaban pavimentadas y los caminos eran de tierra. Las casas, pocas y sencillas, estaban construidas con adobe y cubiertas con tejas de barro. No había electricidad ni servicios básicos como los de ahora, pero sí se respiraba un fuerte sentido de comunidad y solidaridad entre las personas.
+">Leer relato →</button></div></article>
+          <article class="story"><div class="story-icon">🌧️</div><div><h3>Recuerdos de los años difíciles</h3><p>El viaje continuó y la abuelita mostró a Luchito algunos de los momentos más difíciles que vivió la parroquia. Durante la guerra entre Ecuador y Perú, muchas familias llegaron buscando refugio. Años más tarde, la sequía de 1968 afectó gravemente los cultivos. En 1983, el fenómeno de El Niño causó inundaciones y pérdidas.</p><button class="text-btn" data-title="Recuerdos de los años difíciles" data-content="La abuelita le explicó que, en la década de los años sesenta, el lugar era conocido como Achiotes, un pequeño caserío donde la mayoría de sus habitantes se dedicaba a la agricultura y a la crianza de animales, pero aquel lugar acogía a todas las personas de los diferentes pueblitos que llegaban con la finalidad de comprar productos de primera necesidad. El trabajo era duro, pero las familias se ayudaban unas a otras, compartiendo alimentos, herramientas y conocimientos. A pesar de las limitaciones, existía un gran deseo de progreso y bienestar para las futuras generaciones.
+En una de las viviendas, Luchito pudo observar a un grupo de hombres reunidos con seriedad y compromiso. Eran don Amadeo Guaycha, don Baltazar Poma y Samuel Guerrero, quienes conversaban sobre la necesidad de organizarse para lograr que su pueblo fuera reconocido oficialmente como parroquia. Sabían que este cambio permitiría mejorar la educación, la atención a la comunidad y el desarrollo del lugar.
+La abuelita le contó que el camino no fue fácil. Los fundadores tuvieron que enfrentar largos trámites, viajes cansados y la falta de recursos económicos. Sin embargo, su perseverancia fue más fuerte que las dificultades. Contaron también con el apoyo del diputado Dr. Juan Quinde Burneo, quien escuchó sus propuestas y ayudó a que el sueño de la parroquialización se hiciera realidad.
+Después de mucho esfuerzo, el pueblo logró ser elevado a la categoría de parroquia con el nombre de 12 de Diciembre, manteniendo a Achiotes como su cabecera parroquial. Este nombre representaba un momento importante en la historia del lugar y simbolizaba el inicio de una nueva etapa de organización y crecimiento. Luchito también aprendió que el nombre Achiotes se debía a la abundancia de esta planta, utilizada para obtener el achiote, un condimento tradicional que forma parte de la identidad cultural y gastronómica de la parroquia, más conocido como “chuno”.
+El viaje continuó y la abuelita mostró a Luchito algunos de los momentos más difíciles que vivió la parroquia. Durante la guerra entre Ecuador y Perú, muchas familias llegaron buscando refugio, y los habitantes del lugar demostraron su solidaridad al compartir lo poco que tenían. Años más tarde, la sequía de 1968 afectó gravemente los cultivos, poniendo a prueba la resistencia de la población. En 1983, el fenómeno de El Niño causó inundaciones y pérdidas, pero una vez más la comunidad se mantuvo unida para reconstruir y salir adelante.
+A pesar de estas dificultades, Luchito observó cómo la parroquia fue creciendo poco a poco. Se construyeron escuelas, se fortalecieron las tradiciones y se mantuvo viva la fe de sus habitantes. Las celebraciones, el trabajo comunitario y el respeto por la historia se convirtieron en pilares fundamentales para el desarrollo de la parroquia.
+">Leer relato →</button></div></article>
+          <article class="story"><div class="story-icon">🕯️</div><div><h3>La devoción a la Virgen del Carmen</h3><p>Antes de concluir el viaje Lichito pudo observar como los habitantes participan con devoción en la celebracón de la Virguen del Carmen.</p><button class="text-btn" data-title="La devoción a la Virgen del Carmen" data-content="A pesar de estas dificultades, Luchito observó cómo la parroquia fue creciendo poco a poco. Se construyeron escuelas, se fortalecieron las tradiciones y se mantuvo viva la fe de sus habitantes. Las celebraciones, el trabajo comunitario y el respeto por la historia se convirtieron en pilares fundamentales para el desarrollo de la parroquia. Antes de concluir el viaje, Luchito participó en la gran celebración del 16 de julio en honor a la Virgen del Carmen, considerada la matrona de la parroquia. Todos sus habitantes la veneran y acuden a ella con devoción, confiando en su intercesión y protección.">Leer relato →</button></div></article>
+          <article class="story"><div class="story-icon">🗣️</div><div><h3>Una Historia de lucha, perseveranza y fé</h3><p>Un espacio abierto para publicar nuevos relatos recogidos mediante entrevistas comunitarias.</p><button class="text-btn" data-title="Historias contadas por nuestros mayores" data-content="Cuando el viaje llegó a su fin, Luchito volvió a abrir los ojos y se encontró nuevamente en el parque central de la parroquia. Todo parecía igual que antes, pero él ya no era el mismo. Ahora entendía que cada calle, cada casa y cada celebración guardaban el esfuerzo y los sueños de quienes lucharon por construir ese lugar. Y así, entre sueños, fe y esperanza, la historia de la parroquia 12 de Diciembre continúa escribiéndose cada día, en las acciones de quienes aman su tierra y creen en un futuro lleno de oportunidades.">Leer relato →</button></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cream" id="recursos">
+      <div class="wrap">
+        <div class="section-head"><span class="kicker">Aprender explorando</span><h2>Recursos digitales</h2><p>A continuación, se muestra el cuento sobre la Historia de la parroquia 12 de Diciembre en diferentes formatos.</p></div>
+        <div class="media-grid">
+          <div class="media-box"><div style="font-size:2.5rem">🎬</div><h3>Video cuento</h3><p>En el siguiente enlace se encuentra el video cuento el cual narra la historia de fundación de la parroquia 12 de Diciembre y los momentos que marcaron la vida de sus habitantes.</p><a href="https://www.canva.com/design/DAG_jagemSM/M_hDVTfDaQ6czV3Ju1EBkg/watch?utm_content=DAG_jagemSM&utm_campaign=designshare&utm_medium=link&utm_source=editor" target="_blank" class="btn">Ver video ▶</a></div>
+          <div class="media-box"><div style="font-size:2.5rem">📚</div><h3>Libro</h3><p>En el siguiente enlace se encuentra el libro digital con ilustraciones llamativas y una historia increible.</p><a href="https://heyzine.com/flip-book/227a16ef6e.html" target="_blank" class="btn">Agregar libro</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="juego">
+      <div class="wrap">
+        <div class="section-head"><span class="kicker">Comprueba lo aprendido</span><h2>Reto de interculturalidad</h2><p>Responde estas preguntas sobre la importancia de conservar la memoria comunitaria.</p></div>
+        <div class="quiz">
+          <div id="quiz-question" style="font-size:1.2rem;font-weight:800;color:var(--verde-oscuro)">1. ¿Por qué es importante conservar los relatos de nuestros mayores?</div>
+          <div id="quiz-options">
+            <button class="quiz-option" data-correct="true">Porque transmiten la memoria, la identidad y los conocimientos de la comunidad.</button>
+            <button class="quiz-option" data-correct="false">Porque son historias que no tienen ningún valor.</button>
+            <button class="quiz-option" data-correct="false">Porque deben reemplazar todas las formas de aprendizaje.</button>
+          </div>
+          <div id="quiz-feedback" aria-live="polite"></div>
+          <button class="btn" id="nextQuestion" style="display:none">Siguiente pregunta</button>
+          <div id="quiz-score" style="color:#657168;font-size:.9rem">Pregunta 1 de 3</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact">
+      <div class="wrap contact-grid" style="display: flex; justify-content: center; align-items: center; gap: 30px; max-width: 900px; margin: auto;">
+        <div><span class="kicker" style="color:var(--dorado)">Proyecto educativo</span><h2>Conocer nuestras raíces es construir nuestro futuro</h2><p>La interculturalidad se fortalece cuando escuchamos, respetamos y compartimos las experiencias de las personas que forman parte de nuestra comunidad.</p></div>
+            <!-- Imagen institucional -->
+    <div style="flex: 1 1 100px; font-size: 14px; line-height: 1.8; text-align: left;">
+      <img src="img/Imagen1 UNL.png" alt="Universidad Nacional de Loja" style="max-width: 130px; height: auto;">
+    </div><!-- Información de contacto -->
+    <div style="flex: 1; font-size: 14px; line-height: 1.8; text-align: left;">
+      <strong>Ciudad Universitaria Guillermo Falconí</strong><br>
+      Loja - Ecuador<br>
+      ☎️ <strong>07 2593550</strong> (Opción 1 - Presencial)<br>
+      ☎️ <strong>07 2593550</strong> (Opción 2 - Distancia)<br>
+      📧 <strong>comunicacion@unl.edu.ec</strong><br>
+      📍 <span class="fontawesome-icon-inline">
+          <span class="fontawesome-icon-inline">
+    <i class="fas fa-map-marker-alt"></i>
+  </span>
+  <b></b>
+  <a href="https://www.openstreetmap.org/?mlat=-4.03364&amp;mlon=-79.20311#map=17/-4.03364/-79.20311" 
+     rel="noopener noreferer" 
+     target="_blank" 
+     style="color: #1e90ff;">
+    <strong>Ver ubicación en el mapa</strong>
+  </a>
+</span>
+    </div>
+  </div>
+
+  <div style="text-align: center; font-size: 12px; margin-top: 20px; color: #aaa;">
+    © 2025 Universidad Nacional de Loja. Todos los derechos reservados.
+  </div>
+</footer>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content"><button class="close" id="closeModal" aria-label="Cerrar">×</button><span class="kicker">Memorias de Achiotes</span><h2 id="modal-title"></h2><p id="modal-text"></p></div>
+  </div>
+
+  <script>
+    const menuBtn=document.getElementById('menuBtn');
+    const navlinks=document.getElementById('navlinks');
+    menuBtn.addEventListener('click',()=>navlinks.classList.toggle('open'));
+    navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navlinks.classList.remove('open')));
+
+    const modal=document.getElementById('modal');
+    document.querySelectorAll('[data-title]').forEach(btn=>btn.addEventListener('click',()=>{
+      document.getElementById('modal-title').textContent=btn.dataset.title;
+      document.getElementById('modal-text').textContent=btn.dataset.content;
+      modal.classList.add('show');
+    }));
+    document.getElementById('closeModal').addEventListener('click',()=>modal.classList.remove('show'));
+    modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+    function showNotice(e,msg){e.preventDefault();alert(msg)}
+
+    const questions=[
+      {q:'1. ¿Por qué es importante conservar los relatos de nuestros mayores?',a:['Porque transmiten la memoria, la identidad y los conocimientos de la comunidad.','Porque son historias que no tienen ningún valor.','Porque deben reemplazar todas las formas de aprendizaje.'],correct:0},
+      {q:'2. ¿Qué debemos hacer cuando una persona mayor comparte una tradición?',a:['Escuchar con respeto y valorar su experiencia.','Burlarnos de sus recuerdos.','Ignorar lo que nos cuenta.'],correct:0},
+      {q:'3. ¿Cuál es una forma de preservar los saberes comunitarios?',a:['Registrar testimonios, relatos y prácticas con autorización.','Dejar de compartirlos.','Inventar historias y presentarlas como testimonios reales.'],correct:0}
+    ];
+    let current=0,score=0,answered=false;
+    const qEl=document.getElementById('quiz-question'),opts=document.getElementById('quiz-options'),feedback=document.getElementById('quiz-feedback'),next=document.getElementById('nextQuestion'),scoreEl=document.getElementById('quiz-score');
+    function renderQuestion(){
+      answered=false;feedback.textContent='';next.style.display='none';
+      qEl.textContent=questions[current].q;opts.innerHTML='';
+      questions[current].a.forEach((answer,i)=>{
+        const b=document.createElement('button');b.className='quiz-option';b.textContent=answer;
+        b.addEventListener('click',()=>choose(i));opts.appendChild(b);
+      });
+      scoreEl.textContent=`Pregunta ${current+1} de ${questions.length}`;
+    }
+    function choose(i){
+      if(answered)return;answered=true;
+      const correct=i===questions[current].correct;if(correct)score++;
+      [...opts.children].forEach((b,index)=>{b.disabled=true;if(index===questions[current].correct)b.style.borderColor='#25834e'});
+      feedback.textContent=correct?'¡Muy bien! Respuesta correcta.':'Sigue aprendiendo: revisa la respuesta correcta resaltada.';
+      next.textContent=current===questions.length-1?'Ver resultado':'Siguiente pregunta';next.style.display='inline-block';
+    }
+    next.addEventListener('click',()=>{
+      if(current<questions.length-1){current++;renderQuestion()}
+      else{qEl.textContent=`¡Reto terminado! Obtuviste ${score} de ${questions.length} respuestas correctas.`;opts.innerHTML='';feedback.textContent='Gracias por valorar y aprender sobre nuestra cultura.';next.textContent='Volver a jugar';next.onclick=()=>{current=0;score=0;next.onclick=null;renderQuestion()};}
+    });
+    renderQuestion();
+  </script>
+</body>
+</html>
